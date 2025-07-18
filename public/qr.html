@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan WhatsApp QR Code</title>
+</head>
+<body>
+    <h2>Scan this QR code to connect</h2>
+    <div id="qr"></div>
+    <script>
+        async function loadQR() {
+            const res = await fetch('/qr');
+            const html = await res.text();
+            document.getElementById('qr').innerHTML = html;
+        }
+
+        loadQR();
+        setInterval(loadQR, 5000); // auto-refresh QR
+    </script>
+</body>
+</html>
